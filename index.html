@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>זיכרון מתמטי - אתגר ייחודי</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="bg-elements" id="bg-elements"></div>
+
+    <button class="audio-control" onclick="toggleMute()" id="mute-btn">🔊</button>
+
+    <div id="setup-screen">
+        <h1>Math Master</h1>
+        <p style="color: #94a3b8;">האם תצליחו לפתור את 20 הקלפים?</p>
+        <div class="level-btns">
+            <button class="level-btn easy" onclick="startGame('easy')">קל 🟢</button>
+            <button class="level-btn medium" onclick="startGame('medium')">בינוני 🟠</button>
+            <button class="level-btn hard" onclick="startGame('hard')">קשה 🔴</button>
+        </div>
+        <button class="rules-btn" onclick="toggleModal(true)">חוקי המשחק</button>
+    </div>
+
+    <div id="rules-modal">
+        <div class="modal-content">
+            <h2>איך משחקים? 🧠</h2>
+            <p>• התאימו בין <b>תרגיל</b> ל<b>תוצאה</b> הנכונה.</p>
+            <p>• על הלוח יש 10 זוגות (20 קלפים).</p>
+            <p>• נסו לסיים בזמן הכי מהיר ובמינימום טעויות!</p>
+            <button class="level-btn easy" style="width:100%; margin-top: 15px;" onclick="toggleModal(false)">אני מוכן!</button>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <div class="stats-bar">
+            <div>זמן: <span id="timer">00:00</span></div>
+            <div>מהלכים: <span id="moves">0</span></div>
+            <div>זוגות: <span id="matches">0</span>/10</div>
+        </div>
+        <div id="board" class="game-board"></div>
+        <button class="back-btn" onclick="location.reload()">חזרה לתפריט</button>
+    </div>
+
+    <audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3"></audio>
+    <audio id="flip-sound" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3"></audio>
+    <audio id="match-sound" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3"></audio>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html> 
